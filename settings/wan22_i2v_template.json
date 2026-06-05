@@ -1,0 +1,16 @@
+{
+    "model_type": "i2v_2_2",
+    "prompt": "REPLACED_PER_JOB",
+    "negative_prompt": "blurry, distorted, low quality, text, watermark, jittery, shaky",
+    "image_start": "REPLACED_PER_JOB",
+    "image_end": "REPLACED_PER_JOB",
+    "resolution": "832x480",
+    "video_length": 81,
+    "num_inference_steps": 30,
+    "guidance_scale": 3.5,
+    "guidance2_scale": 3.5,
+    "guidance_phases": 2,
+    "switch_threshold": 900,
+    "flow_shift": 5,
+    "seed": -1
+}

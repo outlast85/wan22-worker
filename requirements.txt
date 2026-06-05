@@ -1,0 +1,5 @@
+# The worker process itself only needs an HTTP client. All ML dependencies
+# (PyTorch, transformers, diffusers, quanto, etc.) live in the separate
+# `wangp` conda env that Wan2GP runs in. The worker invokes that env's
+# Python via subprocess — no Python-level imports cross the boundary.
+requests>=2.31,<3

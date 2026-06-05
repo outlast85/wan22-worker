@@ -1,0 +1,34 @@
+[Unit]
+Description=Wan 2.2 14B I2V Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# --- Fill in for your install -------------------------------------------
+# Username this service runs as (usually your login user):
+User=REPLACE_WITH_USERNAME
+
+# Working directory: where wan22-worker.py + settings/ + workflows/ live
+WorkingDirectory=/absolute/path/to/wan22-worker
+
+# Env file: MANAGER_URL, VIDEOGEN_WORKER_SECRET, BLOB_READ_WRITE_TOKEN,
+#           WAN2GP_DIR, WAN2GP_PYTHON, POLL_INTERVAL
+EnvironmentFile=/absolute/path/to/.env.wan22-worker
+
+# Python that runs the worker itself (just needs `requests` installed).
+# Does NOT need to be the wangp conda env — that's invoked via subprocess.
+ExecStart=/absolute/path/to/python -u /absolute/path/to/wan22-worker/wan22-worker.py
+# ------------------------------------------------------------------------
+
+Restart=always
+RestartSec=10
+# Don't fight Wan2GP for memory:
+OOMScoreAdjust=-200
+# Capture stdout/stderr to journald:
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
